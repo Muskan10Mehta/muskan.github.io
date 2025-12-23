@@ -1,0 +1,484 @@
+/* CLI Terminal Theme - Amber Monochrome */
+:root {
+  /* Amber terminal colors */
+  --terminal-amber: #FFB000;
+  --terminal-amber-dim: #CC8800;
+  --terminal-amber-bright: #FFD700;
+  --terminal-amber-glow: rgba(255, 176, 0, 0.3);
+  
+  /* Background colors */
+  --bg-terminal: #0D0A00;
+  --bg-terminal-light: #1A1400;
+  --bg-scanline: rgba(255, 176, 0, 0.03);
+  
+  /* Text colors */
+  --text-bright: #FFD700;
+  --text-normal: #FFB000;
+  --text-dim: #997700;
+  --text-comment: #665500;
+  --text-cyan: #87CEEB;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'IBM Plex Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+  background-color: var(--bg-terminal);
+  color: var(--text-normal);
+  line-height: 1.6;
+  font-size: 14px;
+  overflow-x: hidden;
+}
+
+/* CRT Scanline effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--bg-scanline) 0px,
+    var(--bg-scanline) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  z-index: 9999;
+}
+
+/* CRT vignette effect */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+  z-index: 9998;
+}
+
+::selection {
+  background-color: var(--terminal-amber);
+  color: var(--bg-terminal);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-terminal);
+  border-left: 1px solid var(--text-dim);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-dim);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--terminal-amber);
+}
+
+/* App container */
+.app {
+  min-height: 100vh;
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Terminal Window */
+.terminal {
+  width: 100%;
+}
+
+.terminal-window {
+  background: var(--bg-terminal);
+  border: 1px solid var(--text-dim);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+              0 0 40px rgba(255, 176, 0, 0.1);
+}
+
+.terminal-header {
+  background: var(--bg-terminal-light);
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--text-dim);
+  display: flex;
+  align-items: center;
+}
+
+.terminal-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.terminal-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--text-dim);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.terminal-btn.close:hover {
+  background: #ff5f56;
+  border-color: #ff5f56;
+}
+
+.terminal-btn.minimize:hover {
+  background: #ffbd2e;
+  border-color: #ffbd2e;
+}
+
+.terminal-btn.maximize:hover {
+  background: #27ca3f;
+  border-color: #27ca3f;
+}
+
+.terminal-title {
+  flex: 1;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.terminal-spacer {
+  width: 52px;
+}
+
+.terminal-body {
+  padding: 20px;
+  min-height: 80vh;
+}
+
+/* Section styling */
+.section {
+  margin-bottom: 30px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.section:nth-child(1) { animation-delay: 0.1s; }
+.section:nth-child(2) { animation-delay: 0.3s; }
+.section:nth-child(3) { animation-delay: 0.5s; }
+.section:nth-child(4) { animation-delay: 0.7s; }
+.section:nth-child(5) { animation-delay: 0.9s; }
+.section:nth-child(6) { animation-delay: 1.1s; }
+.section:nth-child(7) { animation-delay: 1.3s; }
+.section:nth-child(8) { animation-delay: 1.5s; }
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Prompt styling */
+.prompt-line {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.prompt {
+  display: inline-flex;
+  margin-right: 10px;
+}
+
+.prompt-user {
+  color: var(--text-bright);
+}
+
+.prompt-at {
+  color: var(--text-dim);
+}
+
+.prompt-host {
+  color: var(--terminal-amber);
+}
+
+.prompt-colon {
+  color: var(--text-dim);
+}
+
+.prompt-path {
+  color: var(--text-cyan);
+}
+
+.prompt-symbol {
+  color: var(--terminal-amber-bright);
+  margin-left: 2px;
+}
+
+.command {
+  color: var(--text-bright);
+}
+
+/* Output styling */
+.output {
+  margin: 15px 0 25px 0;
+  padding-left: 5px;
+}
+
+/* Text styles */
+.text-bright {
+  color: var(--text-bright);
+}
+
+.text-normal {
+  color: var(--text-normal);
+}
+
+.text-dim {
+  color: var(--text-dim);
+}
+
+.comment {
+  color: var(--text-comment);
+}
+
+/* Key-value styling */
+.info-block {
+  margin: 5px 0;
+}
+
+.key {
+  color: var(--terminal-amber);
+}
+
+.value {
+  color: var(--text-cyan);
+}
+
+.separator {
+  color: var(--text-dim);
+  margin: 0 5px;
+}
+
+/* ASCII Art */
+.ascii-art {
+  color: var(--terminal-amber);
+  font-size: 10px;
+  line-height: 1.1;
+  white-space: pre;
+  margin: 10px 0 20px 0;
+  overflow-x: auto;
+  text-shadow: 0 0 5px var(--terminal-amber-glow),
+               0 0 10px var(--terminal-amber-glow),
+               0 0 20px var(--terminal-amber-glow);
+}
+
+.banner-text {
+  margin-top: 15px;
+}
+
+.banner-text p {
+  margin: 5px 0;
+}
+
+/* Tree structure */
+.tree-item {
+  padding: 3px 0;
+  font-size: 13px;
+}
+
+.tree-branch {
+  color: var(--text-dim);
+  margin-right: 5px;
+}
+
+/* Skill bars */
+.skill-category {
+  margin-bottom: 20px;
+}
+
+.skill-bars {
+  margin-top: 10px;
+  margin-left: 20px;
+}
+
+.skill-item {
+  display: flex;
+  gap: 15px;
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+.skill-name {
+  color: var(--text-normal);
+  min-width: 100px;
+}
+
+.progress-bar {
+  color: var(--terminal-amber);
+  font-family: inherit;
+}
+
+/* Projects */
+.project-entry {
+  margin-bottom: 5px;
+}
+
+.project-header {
+  margin-bottom: 3px;
+}
+
+.project-desc,
+.project-tech,
+.project-link {
+  font-size: 13px;
+  margin: 2px 0;
+}
+
+/* JSON block */
+.json-block {
+  font-size: 13px;
+}
+
+.json-content {
+  margin-left: 20px;
+}
+
+.json-line {
+  margin: 3px 0;
+}
+
+/* Contact */
+.contact-info {
+  margin: 10px 0;
+}
+
+.contact-item {
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.status-message {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+/* Divider */
+.divider {
+  color: var(--text-dim);
+  margin: 20px 0;
+  overflow: hidden;
+}
+
+/* Footer */
+.footer-section {
+  margin-top: 40px;
+}
+
+.footer-content {
+  text-align: center;
+  font-size: 12px;
+}
+
+/* Cursor */
+.cursor {
+  display: inline-block;
+  width: 10px;
+  height: 16px;
+  background: var(--terminal-amber);
+  animation: blink 1s infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* File listing */
+.file-listing {
+  font-size: 13px;
+}
+
+.file-header {
+  display: flex;
+  gap: 15px;
+}
+
+/* Experience */
+.experience-entry {
+  margin: 10px 0;
+}
+
+/* Certifications */
+.cert-list {
+  margin-top: 10px;
+}
+
+/* Links */
+a {
+  color: var(--terminal-amber-bright);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-shadow: 0 0 10px var(--terminal-amber-glow);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app {
+    padding: 10px;
+  }
+
+  .terminal-body {
+    padding: 15px;
+    font-size: 12px;
+  }
+
+  .ascii-art {
+    font-size: 6px;
+  }
+
+  .skill-item {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .skill-name {
+    min-width: auto;
+  }
+
+  .file-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ascii-art {
+    font-size: 4px;
+  }
+  
+  .terminal-body {
+    padding: 10px;
+    font-size: 11px;
+  }
+}
